@@ -9,13 +9,13 @@
 
 head@r262331（<http://svnweb.freebsd.org/base?view=revision&revision=r262331>）
 
-**bhyve(8)** hypervisor 现已支持从 ZFS 数据集引导虚拟机，从而支持纯“root on ZFS”的虚拟机。在此变更之前，只能从 UFS 文件系统引导。
+**bhyve(8)** 管理程序现已支持从 ZFS 数据集引导虚拟机，从而支持纯“root on ZFS”的虚拟机。在此变更之前，只能从 UFS 文件系统引导。
 
 ## **urndis(4)** 支持
 
 stable/9@r262362（<http://svnweb.freebsd.org/base?view=revision&revision=r262362>）
 
-**urndis(4)** 驱动已合并到 stable/9。该驱动最初在 head/ 中提供（修订 r261541、r261543 和 r261544），通过 Remote NDIS 提供以太网接入，使手机和平板等移动设备能够通过 USB tethering 提供网络接入。**urndis(4)** 驱动自修订 r262363 起在 stable/10 中也可用。**urndis(4)** 驱动应支持任何 USB RNDIS 提供方，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
+**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中提供（修订 r261541、r261543 和 r261544），通过 Remote NDIS 提供以太网接入，使手机和平板等移动设备能够通过 USB 网络共享提供网络接入。**urndis(4)** 驱动自修订 r262363 起在 stable/10 中也可用。**urndis(4)** 驱动应支持任何 USB RNDIS 提供方，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
 
 ## ext4 文件系统支持
 
@@ -33,7 +33,7 @@ stable/9 基本系统中的 BIND DNS 服务器已更新至 9.9.5 版本。此次
 
 stable/9@r263038（<http://svnweb.freebsd.org/base?view=revision&revision=r263038>）
 
-最初在 10.0-RELEASE 中提供的 **pkg(8)** 引导签名验证代码已合并到 stable/9。有了这一变更，当管理员发出 `pkg bootstrap` 命令时，下载的 **pkg(8)** 二进制发行版将对照基本系统中直接包含的可用密钥验证，这为那些不希望构建 Port `ports-mgmt/pkg` 来安装 **pkg(8)** 软件包管理工具的管理员提供了巨大的安全益处。
+最初在 10.0-RELEASE 中提供的 **pkg(8)** 引导签名验证代码已合并到 stable/9。有了这一变更，当管理员执行 `pkg bootstrap` 命令时，下载的 **pkg(8)** 二进制发行版将对照基本系统中直接包含的可用密钥验证，这为那些不希望构建 `ports-mgmt/pkg` 这个 Port 来安装 **pkg(8)** 软件包管理工具的管理员提供了巨大的安全益处。
 
 ## Radeon KMS 驱动支持
 

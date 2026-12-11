@@ -4,6 +4,8 @@
 
 FreeBSD 期刊原文位于：<https://freebsdfoundation.org/our-work/journal>。
 
+英文原文按期刊期号归档在 `en/<期号>-<主题>/`，供翻译与校对逐句对照；翻译以 FreeBSD 最新 RELEASE 版本为准。
+
 本书部署网站：<https://book.bsdcn.org>。
 
 FreeBSD 中文社区译制。本翻译项目遵循 [BSD 2-Clause 许可证](LICENSE)。

@@ -17,4 +17,4 @@ FreeBSD 也拥有自己的虚拟化技术——bhyve，最初在 NetApp 开发�
 
 致以诚挚问候，
 
-FreeBSD 期刊编辑委员会
+**FreeBSD 期刊编辑委员会**

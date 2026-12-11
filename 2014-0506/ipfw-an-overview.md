@@ -194,4 +194,4 @@ IPFW 还有许多其他关键字可用于创建高级规则集。`prob` 关键�
 
 ---
 
-Allan Jude 是 ScaleEngine Inc. 的运营副总裁，该公司是一家全球性 HTTP 和视频流内容分发网络，他在其中大量使用 FreeBSD 上的 ZFS。他还是 JupiterBroadcasting.com 上视频播客“BSD Now”（与 Kris Moore 主持）和“TechSNAP”的主持人。Allan 目前正在争取 FreeBSD 文档 commit 权限，改进手册并撰写 ZFS 文档。他于 2007 至 2010 年间在加拿大汉密尔顿的 Mohawk College 教授 FreeBSD 和 NetBSD，拥有 12 年 BSD Unix 系统管理员经验。
+**Allan Jude** 是 ScaleEngine Inc. 的运营副总裁，该公司是一家全球性 HTTP 和视频流内容分发网络，他在其中大量使用 FreeBSD 上的 ZFS。他还是 JupiterBroadcasting.com 上视频播客“BSD Now”（与 Kris Moore 主持）和“TechSNAP”的主持人。Allan 目前正在争取 FreeBSD 文档 commit 权限，改进手册并撰写 ZFS 文档。他于 2007 至 2010 年间在加拿大汉密尔顿的 Mohawk College 教授 FreeBSD 和 NetBSD，拥有 12 年 BSD Unix 系统管理员经验。

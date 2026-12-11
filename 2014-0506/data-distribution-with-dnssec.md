@@ -114,4 +114,4 @@ DNSSEC 给了你一条替代的信任途径，跳出了传统而昂贵的 CA 模
 
 ---
 
-Michael W. Lucas 是《Absolute FreeBSD》《Absolute OpenBSD》和《DNSSEC Mastery》等书的作者。他与妻子和一大群老鼠住在密歇根州底特律。访问他的网站：<https://www.michaelwlucas.com>。
+**Michael W. Lucas** 是《Absolute FreeBSD》《Absolute OpenBSD》和《DNSSEC Mastery》等书的作者。他与妻子和一大群老鼠住在密歇根州底特律。访问他的网站：<https://www.michaelwlucas.com>。

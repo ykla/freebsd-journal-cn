@@ -1,5 +1,15 @@
 # 编辑日志
 
+- 2026.12.11
+  - 2026-789 期（生产部署，Production Deployments）整体重译，按 `en/2026-789-production-deployments/` 归档同步文章 slug 与目录顺序
+    - slug 与 en 对齐：`letter-from-the-foundation.md` → `foundation-letter-7.md`；`events-calendar.md` → `q3-calendar-of-events.md`；`we-get-letters.md` → `choice-of-agonies.md`
+    - SUMMARY.md 目录顺序调整为：基金会来信、活动日历、读者来信、Sylve、云运维、USB、凭证检查、EuroBSDCon
+    - 《读者来信》标题改为《读者来信：痛苦的抉择》，与上游 "We Get Letters: Choice of Agonies" 对应
+    - 8 篇全部重译：基金会来信、活动日历、读者来信：痛苦的抉择、用 Sylve 整合家庭实验室、使用 FreeBSD 计算资源开展云运维、用户空间中的 USB、可审计的凭证泄露检查、EuroBSDCon 参会报告
+    - 代码块与英文源逐行比对一致（仅注释翻译）；EuroBSDCon、凭证检查两篇补齐网页版作者简介
+    - 术语统一："Port/Ports" 保持英文首字母大写（网络端口仍译 "端口"）；hypervisor 统一为 "管理程序"；boot environment 为 "启动环境"
+    - 同步更新 AGENTS.md 术语节与 README.md
+
 - 2026.10.7
   - 新增 2026-789 期（生产部署，Production Deployments）全部 8 篇文章翻译
     - 《基金会来信》（letter-from-the-foundation.md，Anne Dickison）：完整翻译

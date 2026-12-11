@@ -79,14 +79,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### 术语
 
-- `Ports` 保持英文不翻译，且保持首字母大写（注意区分真正的 "端口"）禁止机械替换。
+- `Ports` 保持英文，首字母大写：集合、树、维护者等概念写 "Port"（单数）或 "Ports"（复数/集合），如 "FreeBSD Ports 集合"、"Port 维护者"、"折腾 Port"。仅当指网络端口（TCP/UDP 端口、端口号）时译 "端口"。禁止机械替换。
 - "Jail" 保持英文（不翻译为 "监狱"、"监牢"）禁止机械替换。
 - `pkgbase` 保持英文不翻译，禁止译为 "打包基系统" 或类似中文。注意区分："pkgbase" 是项目/工具名，保持英文；"packaged base system"（打包基本系统）是概念，可正常翻译。
 - "base system" 统一翻译为 "基本系统"，禁止使用 "基础系统" 或其他变体。禁止机械替换，需逐个确认上下文。
 - "The FreeBSD Foundation" 翻译为 "FreeBSD 基金会"，注意自动调整前后空格。代码块（启动信息、git 日志、系统输出）中的 "The FreeBSD Foundation" 不翻译。
 - "拷贝" → "复制"，"壳/外壳" → "shell"。禁止机械替换。
 - 第二人称一律使用 "你" 而非 "您"
-- 所有术语翻译见 `yi-zhe-shuo-ming.md` 对照表
+- "hypervisor" 统一译为 "管理程序"（如 "bhyve 管理程序"），不译 "虚拟机监控器"
+- "boot environment" 译为 "启动环境"；"dataset" 译为 "数据集"；ZFS 池写 "ZFS 池"
+- "range lookup" 译为 "范围查询"；"k-anonymity" 译为 "k-匿名"；"Pwned Passwords"、"Have I Been Pwned（HIBP）" 保持英文
+- "Capsicum"、"bhyve"、"Jail"、"ZFS"、"pkgbase" 等 FreeBSD 专有名词保持英文，不加引号
+- 本节未列出的术语，以 FreeBSD 官方文档与中文社区通行译法为准；新增术语先补入本节再使用
 - "Google Summer of Code"（GSoC）三种译法等价：**谷歌 Summer of Code**、**谷歌编程之夏**、**编程之夏**（"Google" 已单独翻译为 "谷歌"，"GSoC" 为英文缩写）。**避免重复**：同一句或同一段中 "谷歌" 只能出现一次，禁止 "谷歌编程之夏（谷歌 Summer of Code）" 这类 "谷歌" 重复形式；首次提及可用 "谷歌 Summer of Code（GSoC）" 或 "谷歌编程之夏（GSoC）" 引入 GSoC 缩写，后续提及择一使用。禁止机械替换，需根据上下文选择形式。
 
 ### CJK 空格

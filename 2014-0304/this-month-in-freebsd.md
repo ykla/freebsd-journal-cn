@@ -3,7 +3,7 @@
 - 原文：[This Month in FreeBSD](https://freebsdfoundation.org/wp-content/uploads/2014/03/this-month-in-freebsd.pdf)
 - 作者：**Dru Lavigne**
 
-FreeBSD（和其他 BSD）社区的许多人都会在日历上把五月标记出来，作为一年一度前往加拿大渥太华参加 BSDCan 的时节。这场会议至今已举办至第 11 届，多年来已扩展为包含两天的教程、两天三轨并行演讲、开发者峰会、厂商峰会、文档冲刺、基金会会议，和获取 BSD 认证的机会。
+FreeBSD（和其他 BSD）社区的许多人都会在日历上把五月标记出来，作为一年一度前往加拿大渥太华参加 BSDCan 的时节。这场会议至今已举办至第 11 届，多年来已扩展为包含两天的教程、两天三轨并行演讲、开发者峰会、厂商峰会、文档冲刺、基金会会议，以及获取 BSD 认证的机会。
 
 我最近请教 BSDCan 的组织者 Dan Langille，请他谈谈 BSDCan 缘起与历程，和他一路走来对 BSD 社区的体悟。
 
@@ -40,10 +40,10 @@ Dan 写道：
 
 ## 关于彩蛋的更多讨论
 
-> Dru Lavigne 的 3/4 月专栏提到了彩蛋。其中有一句评论“more is less than less and less is more than more”（more 比 less 还少，less 比 more 还多）。虽然我同意后半句，但 `more.1` 至少比 `less.1` 早出现 4 年。
+> Dru Lavigne 的 3/4 月专栏提到了彩蛋。其中有一句评论“more is less than less and less is more than more”（more 比 less 还少，less 比 more 还多）。虽然我同意后半句，但 **more(1)** 至少比 **less(1)** 早出现 4 年。
 >
-> 翻查资料后，我注意到我手头最早的 Unix `more.1` 来自 3BSD，日期为 1979 年 11 月。而最早的 `less.1` 发布在 mod.sources（comp.sources.unix）第 3 卷，其变更日志中最早的条目是 1984 年 1 月。
+> 翻查资料后，我注意到我手头最早的 Unix **more(1)** 来自 3BSD，日期为 1979 年 11 月。而最早的 **less(1)** 发布在 mod.sources（comp.sources.unix）第 3 卷，其变更日志中最早的条目是 1984 年 1 月。
 >
-> 我起初以为 `more.1` 是对 AT&T 的 `pg.1` 工具的谐音双关，但 3BSD 的手册页中提到“the ’more’ feature of the ITS systems at MIT”（MIT ITS 系统的‘more’特性），所以这个名字可能与此相关。
+> 我起初以为 **more(1)** 是对 AT&T 的 **pg(1)** 工具的谐音双关，但 3BSD 的手册页中提到“the ’more’ feature of the ITS systems at MIT”（MIT ITS 系统的‘more’特性），所以这个名字可能与此相关。
 
 ——Peter Jeremy，FreeBSD 提交者（<peter@rulingia.com>）

@@ -11,17 +11,17 @@
 
 stable/9 基本系统中的 BIND DNS 服务器更新至 9.9.5 版本。该软件更新的发布说明见：<https://lists.isc.org/pipermail/bind-announce/2014-January/000896.html>。
 
-## Bhyve 的 ZFS 引导支持：head@r262331
+## bhyve 的 ZFS 引导支持：head@r262331
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r262331>
 
-**bhyve(8)** hypervisor 现在支持从 ZFS 数据集引导虚拟机，从而支持纯粹的“root on ZFS”虚拟机。此前只能从 UFS 文件系统引导。
+**bhyve(8)** 管理程序现在支持从 ZFS 数据集引导虚拟机，从而支持纯粹的“root on ZFS”虚拟机。此前只能从 UFS 文件系统引导。
 
 ## urndis(4) 支持：stable/9@r262362
 
 <http://svnweb.freebsd.org/base?view=revision&revision=r262362>
 
-**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中通过修订 r261541、r261543 和 r261544 提供，提供基于远程 NDIS 的以太网访问，使手机和平板等移动设备能通过 USB tethering 提供网络访问。**urndis(4)** 驱动在 stable/10 中自修订 r262363 起可用。该驱动应支持任何 USB RNDIS 提供者，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
+**urndis(4)** 驱动已加入 stable/9。该驱动最初在 head/ 中通过修订 r261541、r261543 和 r261544 提供，提供基于远程 NDIS 的以太网访问，使手机和平板等移动设备能通过 USB 网络共享提供网络访问。**urndis(4)** 驱动在 stable/10 中自修订 r262363 起可用。该驱动应支持任何 USB RNDIS 提供者，例如 Android 设备上的那些。**urndis(4)** 驱动从 OpenBSD 移植而来。
 
 ## ext4 文件系统支持：stable/9@r262564
 
@@ -61,4 +61,6 @@ FreeBSD/arm 镜像构建支持在 head/ 中以修订 r262810 加入，并使用 
 
 作为发布构建流程的一部分，用 **xz(1)** 压缩的安装镜像现在可用，对那些拥有 **xz(1)** 解压工具的人而言可缩短整体 ISO 下载时间。在近期内，未压缩镜像仍将提供，因此没有 **xz(1)** 解压工具的人无需担心。压缩镜像支持最初在 head/ 中以修订 r264027 加入，并以修订 r264245 合并至 stable/10。
 
-作为爱好者，Glen Barber 自 2007 年前后深度参与 FreeBSD 项目。此后他参与了多项工作，最近的岗位让他能专注于系统管理和发布工程。Glen 居住在美国宾夕法尼亚州。
+---
+
+**Glen Barber** 自 2007 年前后深度参与 FreeBSD 项目。此后他参与了多项工作，最近的岗位让他能专注于系统管理和发布工程。Glen 居住在美国宾夕法尼亚州。
