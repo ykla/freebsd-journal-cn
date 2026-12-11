@@ -137,4 +137,3 @@ inode 链接计数必须回滚到任何未写入日志条目之前的链接计�
 **Marshall Kirk McKusick** 撰写书籍和文章，提供咨询，并讲授 Unix 和 BSD 相关主题的课程。在加州大学伯克利分校期间，他实现了 4.2BSD 快速文件系统，并担任伯克利计算机系统研究组（CSRG）的研究计算机科学家，监督 4.3BSD 和 4.4BSD 的开发与发布。他曾两次担任 Usenix 协会董事会主席，目前是 FreeBSD 基金会董事会成员、ACM Queue 杂志和《FreeBSD 期刊》编辑委员会成员、IEEE 高级会员，以及 Usenix 协会、ACM 和 AAAS 的会员。可通过电子邮件 <mckusick@mckusick.com> 与他联系。
 
 **Jeff Roberson** 是顾问，居住在夏威夷群岛的毛伊岛。不在骑车、徒步或以其他方式享受海岛生活时，他靠改进 FreeBSD 谋生。他特别关注服务器安装面临的问题，并涉猎内核内存分配器、线程调度器、文件系统接口和网络包存储等多个领域。可通过电子邮件 <jroberson@jroberson.net> 与他联系。
-

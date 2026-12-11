@@ -814,13 +814,13 @@
 ## 2015-0304 ZFS 最佳实践
 
 * [ZFS 最佳实践](2015-0304/zfs-best-practices.md)
-* [FreeNAS 9.3 新功能](2015-0304/what.md)
-* [FreeBSD 本月动态](2015-0304/this-month-in-freebsd.md)
-* [FreeBSD 基金会成立 15 周年](2015-0304/the-freebsd-foundation-at-15.md)
+* [FreeNAS 9.3 新功能](2015-0304/whats-new.md)
+* [FreeBSD 本月动态](2015-0304/this-month.md)
+* [FreeBSD 基金会成立 15 周年](2015-0304/at-15.md)
 * [Ports 报告](2015-0304/ports-report.md)
-* [如何构建 Port](2015-0304/how-to-build-a-port.md)
-* [基金会来信](2015-0304/foundation-letter.md)
-* [活动日历](2015-0304/events-calendar.md)
+* [如何构建 Port](2015-0304/build-a-port.md)
+* [基金会来信](2015-0304/letter.md)
+* [活动日历](2015-0304/events.md)
 * [书评：《DNSSEC Mastery》](2015-0304/book-review.md)
 
 ## 2015-0102 MIPS 与 arm64

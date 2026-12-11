@@ -4,7 +4,7 @@
 
 BeagleBone Black（BBB）是一款售价 45 美元、可放进 Altoids 薄荷糖铁盒的 PC。它采用与早期 BeagleBone（白色电路板）相同的德州仪器“Sitara”芯片，但价格更低、性能大幅提升。
 
-从 BeagleBoard.org 网站可以看到，BeagleBone Black 的潜力巨大。下方侧栏列出了若干可能的应用场景。最棒的是，BBB 可以运行标准的 FreeBSD 系统，并配备你所期望的全部工具和支持。
+从 BeagleBoard.org 网站可以看到，BeagleBone Black（BBB）的潜力巨大。下方侧栏列出了若干可能的应用场景。最棒的是，BBB 可以运行标准的 FreeBSD 系统，并配备你已习惯的全部工具和支持。
 
 ## 可能的应用场景
 
@@ -40,13 +40,13 @@ BeagleBone 和树莓派等新兴 ARM 系统引发了开发者对 FreeBSD/ARM 的
 
 ## 你的第一次 FreeBSD 启动
 
-要启动 FreeBSD，首先需要构建一张装有 FreeBSD 的存储卡，然后从该卡启动 BBB。
+要启动 FreeBSD，首先需要制作一张安装了 FreeBSD 的 micro-SD 卡，然后从该卡启动 BBB。
 
 需要准备：
 
 - BeagleBone Black。
 - 5V 电源或 Mini-USB 线。
-- 4GB 或更大容量的存储卡。
+- Micro-SDHC 卡，4GB 或更大容量。
 - 串口线缆，如 Adafruit #954 或 FTDI TTL-232R-3V3（可选但强烈建议）。
 
 ### 1. 构建或下载 FreeBSD 镜像
@@ -87,15 +87,17 @@ $ dd if=FreeBSD-BeagleBone.img \
 of=/dev/da7 bs=8m
 ```
 
-根据系统安全设置，你可能需要以 root 身份运行此命令。
+根据系统安全设置，你可能需要以 root 身份运行此命令，例如使用 `sudo` 或类似工具。
 
 ### 3a.（可选但推荐）连接串口线缆
 
 制作好 SD 卡后，就可以连接 BeagleBone Black 并启动 FreeBSD 了。由于 FreeBSD 尚不支持 BBB 的 HDMI 输出，建议使用串口线缆以便观察启动过程。没有串口线缆，只能等启动完成后再尝试通过 SSH 连接，出问题时难以诊断。
 
-BBB 有低压串行接口，需要专用适配线缆。务必使用 3.3V 适配器，因为类似线缆还有 5V 和 1.8V 版本，与 BBB 不兼容（图 1）。
+BBB 有低压串行接口，需要专用适配线缆。务必使用 3.3V 适配器，因为类似线缆还有 5V 和 1.8V 版本，无法与 BBB 配合使用（图 1）。
 
 ![图 1：Adafruit #954 串口线缆连接到 BBB](../png/2014-0102/getting-started-with-freebsd-on-beaglebone-black-01.png)
+
+### 3b. 打开终端窗口
 
 串口适配器由主机 USB 供电，只要插入 USB 就开始工作，即使 BBB 尚未通电。
 
@@ -106,8 +108,6 @@ BBB 有低压串行接口，需要专用适配线缆。务必使用 3.3V 适配�
 ```
 
 当然，在真正通电之前你看不到任何输出。
-
-### 3b. 打开终端窗口
 
 ### 4. 按住启动开关并通电
 
@@ -122,7 +122,7 @@ BBB 有低压串行接口，需要专用适配线缆。务必使用 3.3V 适配�
 
 ![图 2：启动开关位于 micro-SD 卡槽上方](../png/2014-0102/getting-started-with-freebsd-on-beaglebone-black-02.png)
 
-BBB 的电源芯片会记住启动开关状态，因此它会继续从 micro-SD 启动和重启，直到完全断开电源。
+BBB 的电源芯片会记住启动开关状态，因此它会继续从 micro-SD 启动和重启，直到你完全断开电源。
 
 > **提示**：如果需要重启，保持电源连接并轻按重置开关（图 3），它将从同一源重启。
 
@@ -138,7 +138,7 @@ BBB 的电源芯片会记住启动开关状态，因此它会继续从 micro-SD 
 
 ### 1. MLO/SPL：U-Boot 第一阶段
 
-当 TI Sitara 芯片首次初始化时，它无法访问主内存。因此，第一启动阶段必须装入 128K 的片内内存。
+当 TI Sitara 芯片首次初始化时，它无法访问主内存。因此，第一个启动阶段必须能装进 128K 的片内内存。
 
 ```sh
 U-Boot SPL 2013.04
@@ -152,7 +152,7 @@ U-Boot 提供一个名为 SPL 的小程序，TI Sitara 芯片从名为“MLO”�
 
 ### 2. U-Boot 主加载器
 
-U-Boot 是 GPL 许可的引导加载器，支持多种硬件。尽管最初为 Linux 开发，U-Boot 强健的硬件支持、可脚本化和活跃的社区使其也是引导 FreeBSD 的好选择。
+U-Boot 是 GPL 许可的引导加载器，支持多种硬件。尽管最初为 Linux 开发，U-Boot 稳健的硬件支持、可脚本化和活跃的社区使其也成为引导 FreeBSD 的好选择。
 
 ```sh
 U-Boot 2013.04 (Aug 03 2013 -
@@ -205,7 +205,7 @@ Booting [/boot/kernel/kernel]...
 
 ### 5. 加载 loader.rc、loader.conf
 
-Ubldr 拉入大量标准 FreeBSD 配置。具体而言，它读取 **loader.conf** 和可能的 **loader.rc**。这些可用于将内核模块加载到内存，使其在内核首次启动时可用。
+Ubldr 拉入大量标准 FreeBSD 配置。具体而言，它读取 `loader.conf` 和可能的 `loader.rc`。这些可用于将内核模块加载到内存，使其在内核首次启动时可用。
 
 ### 6. 加载 FreeBSD 内核
 
@@ -292,13 +292,13 @@ BBB 运行完全标准的 FreeBSD 系统，如果你熟悉 i386 或 amd64 上的
 
 **Swap**：虽然 512MB 内存足以应对许多用途，但你可能希望启用一些 swap。出于多种原因，人们通常在根分区上使用 swap 文件而非单独的 swap 分区。可用 `swapctl -l` 查看你使用的镜像是否已配置 swap。若未配置，添加 swap 文件很简单：
 
-1. 创建文件：
+1) 创建文件：
 
 ```sh
 # dd if=/dev/zero of=/usr/swap0 bs=1m count=768
 ```
 
-2. 在 **/etc/fstab** 中添加以下行并重启：
+2) 在 **/etc/fstab** 中添加以下行并重启：
 
 ```ini
 md none swap sw,file=/usr/swap0 0 0
@@ -319,7 +319,7 @@ $ make
 $ make install
 ```
 
-**软件包**：FreeBSD 打包团队计划提供与新打包管理工具 `pkg` 兼容的 ARM 软件包。截至 2013 年 9 月，此功能尚未实现。许多人成功使用 Poudriere 自动构建自己的软件包集。
+**软件包**：FreeBSD 打包团队计划提供与新软件包管理工具 `pkg` 兼容的 ARM 软件包。截至 2013 年 9 月，此功能尚未实现。许多人成功使用 Poudriere 自动构建自己的软件包集。
 
 **USB**：USB 在 BBB 上通常工作良好。USB 驱动器、USB 网络适配器和打印机均成功使用。但有一个注意点：除非 BBB 连接了独立电源，否则不要插入任何 USB 外设。如果通过 mini-USB 线供电并连接任何 USB 设备，BBB 很可能会关机。
 
@@ -327,7 +327,7 @@ $ make install
 
 一旦 FreeBSD 运行起来，你可以下载 FreeBSD 源代码并在 BBB 上直接重新构建。
 
-> **注意**：
+注意事项：
 
 - BBB 上完整系统重新构建可能需要多达两天时间，取决于若干因素。
 - 完整源代码检出超过 2G，无法放入 eMMC。
@@ -354,7 +354,7 @@ $ mergemaster
 <reboot>
 ```
 
-UPDATING 文件还说明了如何做部分更新、仅内核更新，以及若干部分升级技巧。
+UPDATING 文件还说明了如何做部分更新和仅内核更新，以及若干部分升级技巧。
 
 ## 构建你自己的 FreeBSD 镜像
 
@@ -362,7 +362,7 @@ UPDATING 文件还说明了如何做部分更新、仅内核更新，以及若�
 
 详细说明见：<https://github.com/kientzle/crochet-freebsd>。以下是简要概述：
 
-1. 获取 Crochet。你需要安装 `devel/git` 软件包，然后获取 Crochet 脚本副本：
+1) 获取 Crochet。你需要安装 `devel/git` 软件包，然后获取 Crochet 脚本副本：
 
 ```sh
 $ git clone https://github.com/kientzle/crochet-freebsd
@@ -370,7 +370,7 @@ $ git clone https://github.com/kientzle/crochet-freebsd
 
 要更新，在源目录内使用 `git pull` 命令。
 
-2. 创建配置文件 `beagleblack.sh`，内容如下：
+2) 创建配置文件 `beagleblack.sh`，内容如下：
 
 ```sh
 board_setup BeagleBone
@@ -382,7 +382,7 @@ FREEBSD_SRC=${TOPDIR}/src
 
 此处的 `option` 行会在 **/usr/src** 预装完整 FreeBSD 源代码树，在 **/usr/ports** 预装完整 Ports 树。省略这些行会得到更小的镜像。
 
-3. 构建镜像：
+3) 构建镜像：
 
 ```sh
 # ./crochet.sh -c beagleblack.sh
