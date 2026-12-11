@@ -1,4 +1,4 @@
-# 目录
+# Table of contents
 
 * [FreeBSD 期刊](README.md)
 * [编辑日志](CHANGELOG.md)
@@ -9,14 +9,14 @@
 
 ## 2026-070809 生产部署
 
-* [基金会来信](2026-789/letter-from-the-foundation.md)
-* [活动日历](2026-789/events-calendar.md)
+* [基金会来信](2026-789/foundation-letter-7.md)
+* [活动日历](2026-789/q3-calendar-of-events.md)
+* [读者来信：痛苦的抉择](2026-789/choice-of-agonies.md)
 * [用 Sylve 整合家庭实验室](2026-789/consolidating-a-home-lab-with-sylve.md)
 * [使用 FreeBSD 计算资源开展云运维](2026-789/cloud-operations-using-freebsd-compute.md)
 * [用户空间中的 USB](2026-789/usb-in-user-space.md)
 * [在 FreeBSD 上进行可审计的凭证泄露检查，无需发送完整密码](2026-789/auditable-credential-exposure-checks-on-freebsd-without-sending-full-passwords.md)
 * [EuroBSDCon 参会报告](2026-789/eurobsdcon-trip-report.md)
-* [读者来信](2026-789/we-get-letters.md)
 
 ## 2026-040506 改进软件质量
 
