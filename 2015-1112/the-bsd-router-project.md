@@ -63,7 +63,7 @@ BSDRP 镜像针对 i386 和 amd64 架构发布，nanobsd 脚本经过改进也�
 
 ## 测试与文档化用例
 
-BSDRP 镜像生成之后，我得搭建一个网络实验室，但要搭建网络就需要多台路由器。我为不同的 hypervisor（bhyve、virtualbox 和 qemu）编写了一些 shell 脚本，可以用一条命令轻松生成多台路由器的全互联网络。我主要的实验用 bhyve 完成，因为虚拟机速度惊人。但 bhyve 提供的 virtIO 网卡不支持 ALTQ，于是我不得不改用 VirtualBox，它能模拟兼容 ALTQ 的虚拟网卡。
+BSDRP 镜像生成之后，我得搭建一个网络实验室，但要搭建网络就需要多台路由器。我为不同的管理程序（bhyve、VirtualBox 和 QEMU）编写了一些 shell 脚本，可以用一条命令轻松生成多台路由器的全互联网络。我主要的实验用 bhyve 完成，因为虚拟机速度惊人。但 bhyve 提供的 virtIO 网卡不支持 ALTQ，于是我不得不改用 VirtualBox，它能模拟兼容 ALTQ 的虚拟网卡。
 
 我的设想是在 BSDRP 网站上发布大量网络实验示例——包括完整的配置——但目前仅有少量示例可用（BGP、OSPF、多播、VRRP、PPP、GRE、GIF、IPsec）。
 

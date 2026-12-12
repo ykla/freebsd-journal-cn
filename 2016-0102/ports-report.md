@@ -44,7 +44,7 @@ grep -B1 AFFECTS /usr/ports/UPDATING
 要随时获知 Port 是否需要更新，可以将以下命令加入 crontab，让 portsnap（参见 <https://www.freebsd.org/doc/handbook/ports-using.html>）每日更新 Ports 树，并发送一封包含所有过时软件包的邮件。
 
 ```sh
-0 0 1 * * root portsnap cron update && pkg version -vl'<'
+0 1 * * * root portsnap cron update && pkg version -vl'<'
 ```
 
 ---

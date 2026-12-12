@@ -7,7 +7,7 @@ Ports 报告是对 Ports 基础设施近期活动的汇总，涵盖 Ports 领域
 
 ## 新增 Ports Committers
 
-只要你专注贡献 Ports 树，其他提交者就会注意到你，进而提议授予你 commit 权限，这样他们就不再需要替你做工作 [sic]。我们最近加入 Ports Committers 行列的是 Jost Meixner。Jost 兴趣广泛，包括维护 FreeBSD 的 Linux Ports。
+作为 Ports 树的专注贡献者，其他提交者会注意到你，进而提议授予你 commit 权限，这样他们就不再需要替你做工作 [sic]。我们最近加入 Ports Committers 行列的是 Jost Meixner。Jost 兴趣广泛，包括维护 FreeBSD 的 Linux Ports。
 
 ## portmgr-lurker 项目的新成员
 

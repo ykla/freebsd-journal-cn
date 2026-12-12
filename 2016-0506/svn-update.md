@@ -19,7 +19,7 @@
 
 <https://svnweb.freebsd.org/changeset/base/297633>
 
-我们的新资源——`readbps`、`readiops`、`writebps` 和 `writeiops`——已加入 `rctl`，现在允许你为进程、用户、登录类别或 Jail 设置磁盘 I/O 限制。这对任何需要与 IOP 密集型应用或用户共享机器的系统管理员来说，都是受欢迎的新增功能。
+四项新资源——`readbps`、`readiops`、`writebps` 和 `writeiops`——已加入 rctl，现在允许你为进程、用户、登录类别或 Jail 设置磁盘 I/O 限制。这对任何需要与 IOP 密集型应用或用户共享机器的系统管理员来说，都是受欢迎的新增功能。
 
 ## 改进的 ZFS 间接块推测性预取
 

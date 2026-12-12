@@ -27,7 +27,7 @@ Go 不需要额外的库来处理并发，因为它已是编程语言特性的�
 
 - FreeBSD 的网络栈坚实而快速（8）。
 
-- 选择 FreeBSD 的优势之一是其 Port 与 package 系统，使安装和部署所需的应用程序和软件十分便捷。
+- 选择 FreeBSD 的优势之一是其 Ports 与 package 系统，使安装和部署所需的应用程序和软件十分便捷。
 
 - 存在 NanoBSD 等便利工具，可用于轻松制作定制的 FreeBSD 镜像。
 
@@ -82,7 +82,7 @@ value := hash_str[6:]
 conn.Do("HSET", key, value, category)
 ```
 
-禁用词与加权词组查找问题：原先它们存储在 Redis 中，在循环中访问既慢又低效。我们用图与 map 改进了这一点。词组列表（禁用、加权等）中存在的每个词都是图的一条边，且在同一类别中应唯一。例如，我们有“sex woman”、“sex man”与“mature sex”这样的禁用词组。Shuultuur 创建四条边——“sex”、“woman”、“man”、“mature”、顶点。出于编程效率的考虑，边及其相关顶点存储在 map 中。Go 提供了实现哈希表的内置 map 类型。此外，我们用 Go 实现的 Boyer Moore 搜索算法替换了基于正则表达式的搜索算法。
+禁用词与加权词组查找问题：原先它们存储在 Redis 中，在循环中访问既慢又低效。我们用图与 map 改进了这一点。词组列表（禁用、加权等）中存在的每个词都是图的一条边，且在同一类别中应唯一。例如，我们有“sex woman”、“sex man”与“mature sex”这样的禁用词组。Shuultuur 创建四条边（“sex”、“woman”、“man”、“mature”）与顶点。出于编程效率的考虑，边及其相关顶点存储在 map 中。Go 提供了实现哈希表的内置 map 类型。此外，我们用 Go 实现的 Boyer-Moore 搜索算法替换了基于正则表达式的搜索算法。
 
 将 HTTP 响应体读入字符串会因大量分配导致堆内存占用膨胀，尤其在每秒连接数较高时。理想情况下，这应使用利用 `io.Reader` 接口的流式解析器来处理。此外，对入站请求限制连接速率也是一种选择。我们通过 CPU 与内存性能分析（19）对其做了优化和改进。具体做法是在 Shuultuur 中启用内存分析，并使用 Go 内置的性能分析器 pprof。下面的报告展示了开发初期阶段的内存分配情况：
 
@@ -121,7 +121,7 @@ Total: 2156.3 MB
 596.9 27.7% 27.7% 1066.4 49.5% io.Copy
 406.3 18.8% 46.5% 406.3 18.8% compress/flate.NewReader
 177.3 8.2% 54.7% 177.4 8.2% bytes.makeSlice
-113.5 5.3% 60.0% 115.4 5.4% code.google.com/p/go.net/html. (*Tokenizer).Token
+113.5 5.3% 60.0% 115.4 5.4% code.google.com/p/go.net/html.(*Tokenizer).Token
 78.3 3.6% 63.6% 78.3 3.6% code.google.com/p/go.net/html.(*parser).addText
 68.4 3.2% 66.8% 68.4 3.2% strings.Map
 41.7 1.9% 77.2% 41.7 1.9% concatstring
@@ -227,10 +227,11 @@ Server: &http.Server{Addr: ":8080", Handler: proxy},
 }
 log.Fatal(srv.ListenAndServe())
 } else {
-log.Fatal(http.ListenAndServe(":8080", proxy)
+log.Fatal(http.ListenAndServe(":8080", proxy))
+}
 ```
 
-HTTP 响应中慢速的图像过滤暂时禁用，直到我们找到合适的解决方案。
+由于对 HTTP 响应做图像过滤较慢，该功能暂时禁用，直到我们找到合适的解决方案。
 
 最后一个主要问题可能与高负载下大量 goroutine 有关，这会导致 CPU 与内存使用率高。目前我们正在调查该问题（17）。
 
@@ -238,7 +239,7 @@ HTTP 响应中慢速的图像过滤暂时禁用，直到我们找到合适的解
 
 ### 案例 1
 
-为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 **3.4.8_2** 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们使用同一台服务器进行性能测试对比，互联网链路速度为 5Mbps。服务器的技术规格如下：
+为比较我们实现与现有方案的性能，我们使用了 Dansguardian-2.12.0.3，并在同一环境下测试。我们知道 Dansguardian 通常与 squid 配合使用，因此测试中使用了 3.4.8_2 版本的 squid。我们的内容过滤软件 Shuultuur 用 Go 1.3.2 编写，运行在 FreeBSD/amd64 上。我们使用同一台服务器进行性能测试对比，互联网链路速度为 5Mbps。服务器的技术规格如下：
 
 - CPU - Intel(R) Xeon(R) X5670 2.93GHz
 - 内存 - 8192MB
@@ -289,7 +290,7 @@ net.inet.tcp.maxtcptw = 47120
 
 第一条命令中的选项 `-parallel` 表示要建立并维持的并发连接数，第二条命令中的选项 `-rate` 控制每秒发出的请求数，选项 `-jitter` 让速率变化约 10%，选项 `-seconds` 表示测试运行的秒数。
 
-基于上述结果，Shuultuur 有其优势与劣势。例如，由于 Shuultuur 仍在开发中，它比 Dansguardian 更频繁地返回 Internal Server Error (500)。另一方面，Shuultuur 返回的成功响应 (200) 多得多。Dansguardian 有一些限制，它返回了 341 次 Service Unavailable (503)，超时也更多。在性能方面，平均而言，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。
+基于上述结果，Shuultuur 有其优势与劣势。例如，由于 Shuultuur 仍在开发中，它比 Dansguardian 更频繁地返回 Internal Server Error（500）。另一方面，Shuultuur 返回的成功响应（200）多得多。Dansguardian 有一些限制，它返回了 341 次 Service Unavailable（503），超时也更多。在性能方面，平均而言，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。
 
 ### 案例 2
 
@@ -297,7 +298,7 @@ net.inet.tcp.maxtcptw = 47120
 
 硬件的技术规格如下：
 
-- CPU – AMD G 系列 T40E，1 GHz 双核 Bobcat，支持 64 位，每核 32K 数据 + 32K 指令 + 512K L2 缓存
+- CPU - AMD G 系列 T40E，1 GHz 双核 Bobcat，支持 64 位，每核 32K 数据 + 32K 指令 + 512K L2 缓存
 - 内存 - 4096MB
 
 在 APU 上，我们使用 FreeBSD 10.1-RELEASE，**/etc/sysctl.conf** 包含以下内容：
@@ -311,9 +312,9 @@ kern.ipc.nmbclusters = 20000
 net.inet.tcp.maxtcptw = 4000
 ```
 
-由于硬件较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
+由于硬件规模较小，我们得在 Redis 配置文件中将 tcp-backlog 设置改为 4096。本案例中，我们也用 `http_load-03feb2015`（并行与速率测试）（18）对 Dansguardian 与 Shuultuur 做了 HTTP 负载测试。
 
-测试结果与在服务器上所做的测试观察相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在速率与并行测试中 `http_load` 测试的内存使用情况。
+测试结果与在服务器上测试时观察到的情况相似。与之前的测试一样，两项测试中 Shuultuur 的性能在多数情况下都高于 Dansguardian。图 3 与图 4 分别展示了 Shuultuur 在速率与并行测试中 `http_load` 测试的内存使用情况。
 
 测试期间，我们抓取了 Shuultuur 与 Dansguardian 的 top 报告，如下所示。
 
@@ -364,7 +365,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 1053 nobody 1 20 0 43580K 18664K select 0 0:00 0.00% dansguardian
 ```
 
-如你所见，Shuultuur 工作时系统平均负载，尤其是 CPU 使用率较高。
+如你所见，Shuultuur 工作时系统平均负载偏高，CPU 使用率尤其高。
 
 ## 结论与未来工作
 
@@ -376,7 +377,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 
 **Ganbold Tsagaankhuu** 是一名自由职业者，从事各种与 FreeBSD 相关的项目。他也在蒙古推广类 Unix 操作系统与开源。他是蒙古 Unix 用户组的创始人之一。1994 年毕业于新西伯利亚国立技术大学（俄罗斯），获硕士学位。他将 FreeBSD 手册翻译成蒙古文，并于 2007 年起为 FreeBSD 项目贡献。2009 年 4 月至 2014 年 7 月，他在当地一家移动运营商工作，负责一个开发软件、管理服务器并改进公司安全的 IT 部门。
 
-**Esbold Unurkhaan** 是蒙古科技大学（MUST）信息与通信技术学院（SICT）网络与系统安全讲师，位于乌兰巴托。2005 年获杜伊斯堡-埃森大学（德国）博士学位。2001 至 2004 年，他在杜伊斯堡-埃森大学实验数学研究所任研究员，攻读博士学位，论文题为《Secure End-to-End Transport over SCTP–A new security extension for SCTP》。在德国的研究工作结束后，他回到蒙古，在 MUST 的计算机科学与管理学院工作。
+**Esbold Unurkhaan** 是蒙古科技大学（MUST）信息与通信技术学院（SICT）网络与系统安全讲师，位于乌兰巴托。2005 年获杜伊斯堡-埃森大学（德国）博士学位。2001 至 2004 年，他在杜伊斯堡-埃森大学实验数学研究所任研究员，攻读博士学位，论文题为《Secure End-to-End Transport over SCTP—A new security extension for SCTP》。在德国的研究工作结束后，他回到蒙古，在 MUST 的计算机科学与管理学院工作。
 
 **Erdenebat Gantumur** 是 ESCRYPT Inc. 的安全工程师。2010 年获卡内基梅隆大学信息技术与信息安全理学硕士学位。他在安全领域拥有 10 年以上经验，涵盖网络安全、信息保障、计算机安全与嵌入式数据安全。自 2011 年起，他在 ESCRYPT Inc. 主导并参与多项 V2X、车载与智能电网安全项目。此前，他曾任网络工程师、系统与网络管理员、信息安全管理员。他还共同创立了蒙古首个网络事件响应团队，并担任网络安全分析师。
 
@@ -394,7 +395,7 @@ PID USERNAME THR PRI NICE SIZE RES STATE C TIME WCPU COMMAND
 10. gcvis. (D. Cheney) Retrieved from <https://github.com/davecheney/gcvis>
 11. profile. (D. Cheney) Retrieved from <https://github.com/davecheney/profile>
 12. go-nude. (Koyachi) Retrieved from <https://github.com/koyachi/go-nude>
-13. xxxhash-go. (S. Bunel) Retrieved from <https://bitbucket.org/StephaneBunel/xxhash-go>
+13. xxhash-go. (S. Bunel) Retrieved from <https://bitbucket.org/StephaneBunel/xxhash-go>
 14. powerwalk. (Stretchr) Retrieved from <https://github.com/stretchr/powerwalk>
 15. redigo. (G. Burd) Retrieved from <https://github.com/garyburd/redigo>
 16. Redis. Retrieved from <http://redis.io>

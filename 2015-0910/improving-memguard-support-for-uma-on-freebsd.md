@@ -38,8 +38,8 @@ MemGuard 还可在使用 MG_GUARD_AROUND 选项时检测内存越界。开启该
 | 工具 | 分配类型 | 读前未初始化 | 释放后使用 | 内存越界 |
 | :--- | :------: | :----------: | :--------: | :------: |
 | INVARIANTS | Malloc/UMA | 可能 | 写入 | 可能 |
-| RedZone | Malloc | | 写入 | 读/写 |
-| MemGuard | Malloc/UMA | | 读/写 | 写入 |
+| RedZone | Malloc | | 写入 | 写入 |
+| MemGuard | Malloc/UMA | | 读/写 | 读/写 |
 
 表 1：三种内核调试选项及其保护类型。2011 年，glebius 添加了对 UMA（通用内存分配器）的支持，使 MemGuard 的覆盖范围大于 RedZone（后者只保护 malloc type）。表 1 比较了这些内核调试选项及其保护类型。
 
@@ -70,11 +70,11 @@ UMA 在其他操作系统中也称为 zone 或 slab 分配器。可为某个 str
 
 这些 zone 分配给每 CPU 计数器使用。例如，zone“64 pcpu”创建时大小为 8 字节。除计数器外，每个 CPU 还有一个 struct pcpu。当该 zone 受 MemGuard 保护时，仅分配计数器本身，因而会误报内存溢出。应将大小加上 `sizeof(pcpu) * mp_ncpu`。
 
-### 3.3 带 M_WAIT_OK 的 realloc()
+### 3.3 带 M_WAITOK 的 realloc()
 
-当前 MemGuard 中，当 `realloc()` 调用由 MemGuard 分配的内存缓冲区时，会调用 `memguard_alloc()` 分配另一块内存。但若 `memguard_alloc()` 失败，即便带 M_WAIT_OK 标志，`realloc()` 仍返回 NULL。这可能导致 `realloc()` 调用者 panic。
+当前 MemGuard 中，当 `realloc()` 调用由 MemGuard 分配的内存缓冲区时，会调用 `memguard_alloc()` 分配另一块内存。但若 `memguard_alloc()` 失败，即便带 M_WAITOK 标志，`realloc()` 仍返回 NULL。这可能导致 `realloc()` 调用者 panic。
 
-我们更改了行为。若带 M_WAIT_OK 标志的 `realloc()` 调用 `memguard_alloc()` 失败，则改为调用普通 `malloc()`。
+我们更改了行为。若带 M_WAITOK 标志的 `realloc()` 调用 `memguard_alloc()` 失败，则改为调用普通 `malloc()`。
 
 ### 3.4 锁已初始化
 
@@ -89,7 +89,7 @@ UMA 的 init() 函数通常初始化所分配对象中的锁。但当内存看�
 
 即便有上述修改，仍有一些 zone 无法受 MemGuard 保护。
 
-**UMA_ZONE_REFCONT**：这些 zone 使用 struct vm_page 的 union plinks 中某字段存储引用计数。MemGuard 使用同一字段存储请求大小与分配大小。这些 zone 的功能与 MemGuard 冲突。
+**UMA_ZONE_REFCNT**：这些 zone 使用 struct vm_page 的 union plinks 中某字段存储引用计数。MemGuard 使用同一字段存储请求大小与分配大小。这些 zone 的功能与 MemGuard 冲突。
 
 **UMA_ZFLAG_BUCKET 与 UMA_ZONE_VM**：这些 zone 与 bucket 及 VM 一起使用。当这些 zone 受 MemGuard 保护时，会导致递归锁问题。
 
@@ -147,4 +147,4 @@ MemGuard 在动态检测内存错误方面十分有效。本工作解决了当�
 
 **作者简介**
 
-Luke Chang-Hsien Tsai（蔡易修）毕业于台湾交通大学，获计算机科学硕士学位。他自 2012 年起成为 FreeBSD 开发者。工作中他开发新功能并改进 ZFS 性能。业余时间他向 FreeBSD 项目提交补丁，主要在 DTrace 与安全领域。
+**Luke Chang-Hsien Tsai**（蔡易修）毕业于台湾交通大学，获计算机科学硕士学位。他自 2012 年起成为 FreeBSD 开发者。工作中他开发新功能并改进 ZFS 性能。业余时间他向 FreeBSD 项目提交补丁，主要在 DTrace 与安全领域。

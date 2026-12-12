@@ -23,7 +23,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### 目录结构
 
 - 期刊按季度发行，每期为独立章节，目录命名遵循 `<年份>-<月份>/` 模式（如 `2026-010203/`、`2024-0708/`）。
-- 每期内每篇文章为独立 `.md` 文件，文件名使用 **拼音 slug**，不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求（禁止 `con`、`com`、顿号等）。
+- 每期内每篇文章为独立 `.md` 文件，文件名与 `en/` 归档中对应英文源文件的 **英文 slug** 保持一致（2026 年 12 月经用户确认，取代此前的拼音 slug 规则），不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求（禁止 `con`、`com`、顿号等）。
 - `SUMMARY.md` 中每期以 `## <年份-月份> <主题>` 作为章节标题，旗下文章以 `* [标题](路径)` 列出。
 - `.gitbook/assets/` — GitBook 静态资源（logo 等）。
 - `script/` — 临时脚本与执行日志，无需清理，保持原样。
@@ -56,7 +56,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **代码块：** 无法判断的，再使用 `sh` 作为代码块语言标记兜底，禁止使用 `text` 作为代码块标记，不窜改既有的 `ini` 标记。
 - **表格：** 一律居中。
 - **禁止 HTML：** 本项目不支持任何 HTML 语法。
-- **文件命名：** 使用拼音 slug，文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
+- **文件命名：** 使用与 `en/` 英文源一致的英文 slug，文件名中不得包含空格、中文字符或英文冒号 `:`，必须兼容 Windows 操作系统对文件名的要求。
 - **路径与 IP：** 全书正文中的路径（带 `/` 或 `\` 的，如 `/etc/rc.conf`、`/usr/local/etc/`）和 IP 地址一律使用 **加粗**，不使用反引号 `` ` `` 包裹；不要混合使用 `*` 和 `` ` ``（如 `*` path `*` 是错误的）。
 - **命令、选项、参数：** 命令、选项、可调选项、可调参数等格式使用 `行间代码`（反引号）包裹。注意：不带选项和参数的裸命令，如 mv cp 等，**不加反引号，不进行包裹。**
 - **手册页引用格式（重要）：** 禁止将 `vt(4)`、`netmap(4)`、`xz(1)`、`jail(8)`、`make(1)` 等带括号数字的手册页引用改为 `vt.4`、`netmap.4`、`xz.1` 等点号格式，必须保持 `命令(N)` 原始格式。此类引用一律使用 **加粗** 包裹（如 **vt(4)**、**netmap(4)**），不得使用反引号 `` ` `` 包裹，也不得改为点号格式。单个裸命令（如 mv、cp）继续裸着，不加反引号、不加粗。
@@ -74,7 +74,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - **每期独立目录**：每期对应一个 `<年份-月份>/` 目录，旗下每篇文章独立 `.md`。
 - **全部正文翻译**：每期所有正文文章一律翻译，包括但不限于技术文章、**基金会书信（Foundation Letter）、读者来信（We Get Letters / Letters）、日历日程（Calendar）、编辑前言** 等 "非技术正文"，均纳入 `SUMMARY.md`。
-- **英文源归档**：翻译与校对前，先将该期英文原文归档至 `en/<年份-月份>-<英文-slug>/`（如 `en/2014-0102-freebsd-10/`），网页源存为 Markdown，弯引号校正为直引号；网页缺失时下载 PDF 兜底。
+- **英文源归档**：翻译与校对前，先将该期英文原文归档至 `en/<年份-月份>-<英文-slug>/`（如 `en/2014-0102-freebsd-10/`），网页源存为 Markdown，弯引号校正为直引号；网页缺失时下载 PDF 兜底。归档文件统一为 UTF-8 编码、LF 换行；archive.org 整期 OCR 全文可存为 `full-issue.md`，并配 `en-index.md` 记录每篇文章的起始行号。
 - **已有标题**：已有标题不宜修改，除非严重扭曲原意。
 
 ### 术语
@@ -282,6 +282,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 #### AutoCorrect 审核准则
 
 **应拒绝的常见错误建议：**
+
 1. 全角括号 `（）` → 半角括号 `()`（违反全角标点规范）
 2. 全角冒号 `：` → 半角冒号 `:`（违反全角标点规范）
 3. 删除 CJK 与英文/引号间空格（违反 CJK 空格规范）
@@ -293,6 +294,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 9. 代码块内 `redis` 等用户名/组名改为大写
 
 **可接受的合理建议：**
+
 1. 品牌名称大小写修正：`github` → `GitHub`、`rabbitmq` → `RabbitMQ`（仅限正文，代码块内不修改）
 2. 缩写词大小写修正：`json` → `JSON`、`ssl` → `SSL`、`xml` → `XML`、`http` → `HTTP`（仅限正文，代码块内不修改）
 3. 程序名保持原样：`http-echo` 等程序名不改大小写，只改正文中独立使用的 `http`
@@ -300,6 +302,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 #### md-padding 审核准则
 
 **应拒绝的常见错误建议：**
+
 1. 代码块内的 `=`、`:` 周围加空格（破坏命令、配置、系统输出格式）
 2. URL 参数中的 `=` 加空格（如 `?id=xxx` → `?id = xxx`）
 3. C++ 命名空间 `::` 加空格（如 `std::vector` → `std:: vector`）
@@ -312,6 +315,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 10. 括号内等号说明加空格（如 `host（=从 host 消失）` → `host（= 从 host 消失）`）
 
 **可接受的合理建议：**
+
 1. 参考文献中英文冒号后加空格（如 `issue:December` → `issue: December`）
 
 ### 阶段 M：markdownlint 检查与修复

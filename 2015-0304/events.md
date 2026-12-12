@@ -2,9 +2,9 @@
 
 - 原文：[Events Calendar](https://freebsdfoundation.org/our-work/journal/browser-based-edition/zfs-best-practices/)
 
-直至 8 月。接下来几个月将举办以下 BSD 相关会议。这些活动与本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
+直至 8 月。接下来几个月将举办以下 BSD 相关会议。这些活动以及本地用户组会议的更多信息，请访问 <http://www.bsdevents.org>。
 
-## LinuxFestNorth
+## LinuxFest Northwest
 
 4 月 25 日与 26 日
 
@@ -42,9 +42,7 @@ OSCON 的 Expo Hall 内设有 FreeBSD 展位。本活动需要注册。
 
 <http://2015.texaslinuxfest.org/>
 
-TLF 将在圣马科斯会议中心举办，届时设有 FreeBSD 展位，并有若干 FreeBSD 相关演讲。
-
-本次活动期间也提供 BSD 认证考试。本会议需缴纳少量注册费。
+TLF 将在圣马科斯会议中心举办，届时设有 FreeBSD 展位，并有若干 FreeBSD 相关演讲。本次活动期间也提供 BSD 认证考试。本会议需缴纳少量注册费。
 
 你知道有什么会议、活动或事件可能令 FreeBSD 期刊读者感兴趣吗？
 

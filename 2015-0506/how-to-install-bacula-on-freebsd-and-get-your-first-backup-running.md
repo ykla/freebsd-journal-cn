@@ -39,7 +39,7 @@ Bacula 组件或概念的词将以加粗、首字母大写的形式呈现。这�
 
 坦白说：我有偏好。我喜欢 PostgreSQL、FreeBSD、ZFS 与 Bacula 的组合。事实上，我太喜欢它了，以至于为 Bacula 编写了 PostgreSQL 后端。从那以后，我使用 Bacula 已超过 10 年。我备份到 HDD、DDS、DLT 与 SDLT。Bacula 已证明可靠，它就是能用。客户端覆盖了广泛的操作系统，Bacula 也不在乎你用的是什么文件系统。
 
-我也是 FreeBSD 的 Port Bacula 维护者。
+我也是 FreeBSD 上 Bacula Port 的维护者。
 
 我最初为 O’Reilly 撰写过关于 Bacula 的文章。后来我把那篇文章转载到了我的日记里。我为本期 FreeBSD 期刊更新了那篇文章。
 
@@ -617,7 +617,7 @@ Pool 文档中还有许多此类选项。
 
 ### Retention
 
-当你初次想到 Retention 时，多数人会考虑备份保留多久。就 Bacula 而言，这并非严格正确的定义。Bacula Retention 指的是 Catalog，指定元数据在数据库中保留多久。Catalog 记录哪个 Job 备份了哪个 File、它位于哪个 Volume。
+多数人初次想到 Retention 时，会考虑备份保留多久。就 Bacula 而言，这并非严格正确的定义。Bacula Retention 指的是 Catalog，指定元数据在数据库中保留多久。Catalog 记录哪个 Job 备份了哪个 File、它位于哪个 Volume。
 
 Bacula 使用三个 Retention 周期：
 
@@ -631,7 +631,7 @@ Volume Retention 在 Pool 定义中指定。至关重要的是 Volume Retention 
 
 通过 Pruning 从 Catalog 中移除元数据。你会记得我的每个 Pool 都有 `AutoPrune = yes`。
 
-请留意，一旦某个备份的 File Retention 已过（且 Catalog 已被 prune），你将无法从该备份中选择要恢复的文件。你需要恢复整个 Job，而一旦该备份的 Job Retention 已过（且 Catalog 已被 prune），你将无法在不恢复到 `bextract` 或 `bscan` 的情况下恢复该备份。如果不得不这样做，那绝不会是你这一周的高光时刻。
+请留意，一旦某个备份的 File Retention 已过（且 Catalog 已被 prune），你将无法从该备份中选择要恢复的文件。你需要恢复整个 Job，而一旦该备份的 Job Retention 已过（且 Catalog 已被 prune），不借助 `bextract` 或 `bscan` 就无法恢复该备份。如果不得不这样做，那绝不会是你这一周的高光时刻。
 
 磁盘空间便宜，时间不便宜。把 File 与 Job Retention 设高，让恢复更容易。我认为我的 Catalog 数据库 dump 并压缩后大约 10GB。建议不要为节省磁盘空间而不必要地降低 Job 或 File Retention。
 
@@ -754,7 +754,7 @@ Terminated Jobs:
 *
 ```
 
-由于我们只有一个 Client，`bacula-dir` 自动选择该 Client 并向我们展示状态。执行该命令时，`bacula-dir` 联系 `bacula-fd` 询问其状态。看到此类输出可确认 `bacula-dir` 拥有该 client 的正确凭据。这对运行作业至关重要。
+由于我们只有一个 Client，`bacula-dir` 自动选择该 Client 并向我们展示状态。执行该命令时，`bacula-dir` 联系 `bacula-fd` 询问其状态。看到此类输出可确认 `bacula-dir` 拥有该 Client 的正确凭据。这对运行作业至关重要。
 
 让我们检查 storage。
 
@@ -967,7 +967,7 @@ Job {
 
 注意 Restore Job 包含一个 Where 指令。这指定了所有要恢复文件目录名的前缀。这允许把文件恢复到与备份位置不同的位置。如果未指定 Where，文件会恢复到其原始位置。Where 也可从 `bconsole` 中指定/覆盖（见后面的示例）。
 
-我倾向于始终指定 Where 指令，作为安全/理智预防措施。
+我倾向于始终指定 Where 指令，作为安全与稳妥的预防措施。
 
 现在。我们来运行那个 Restore。
 
@@ -1027,7 +1027,7 @@ $
 
 Bacula 自动选择了 Client 与 FileSet，因为各只有一个。
 
-18 个文件？我以为我们备份了 20 个文件？是的我们备份了，而其中两个“文件”是目录。此时我们处于一个特殊的 Bacula“shell”中，可以在目录中移动并选择要恢复的文件。我们本可以指定 `restore all` 来自动标记所有文件以恢复，或现在发出 `restore all` 命令。
+18 个文件？我以为我们备份了 20 个文件？是的，我们备份了，而其中两个“文件”是目录。此时我们处于一个特殊的 Bacula“shell”中，可以在目录中移动并选择要恢复的文件。我们本可以指定 `restore all` 来自动标记所有文件以恢复，或现在发出 `restore all` 命令。
 
 我将标记 **/usr/local/etc/bacula** 中的所有 `*.conf` 文件。
 
@@ -1176,7 +1176,7 @@ Only in /usr/local/etc/bacula/: bacula-dir.conf~
 
 即使 File、Job 与 Volume Retention 都已过，且 Volume 状态变为 Purged，备份数据仍完整保留在该 Volume 上。直到 Volume 被回收并向 Volume 写入新数据，你的备份数据才会丢失。
 
-这一设计考量是 Bacula 绝对不愿覆盖你数据的一部分。如果你绝对需要来自 Purged Volume 的备份，你可以用 Bacula 实用程序取回。我推荐尝试 `bls` 与 `bextract`。
+这一设计考量源于 Bacula 对覆盖你数据的极力回避。如果你绝对需要来自 Purged Volume 的备份，你可以用 Bacula 实用程序取回。我推荐尝试 `bls` 与 `bextract`。
 
 你也应当研究在你的 Job 中使用 Bootstrap Files，因为它们与 `bextract` 配合使用。
 
@@ -1197,7 +1197,7 @@ Only in /usr/local/etc/bacula/: bacula-dir.conf~
 
 我在本文中使用的 Bacula 配置文件可从 <http://www.langille.org/examples/bacula7/> 下载。
 
-Bacula 为我提供了一个备份系统的出色平台。它每天都被使用。我备份到启用压缩与自动快照的 ZFS 文件系统。这太棒了。每天，这些备份都被复制到磁带。一些磁带存到远程位置，以防万一。希望我永远不必从真正的灾难中恢复，但我知道 Bacula 多次在我删除/覆盖某些东西时救了我。
+Bacula 为我提供了出色的系统备份平台。它每天都被使用。我备份到启用压缩与自动快照的 ZFS 文件系统。这太棒了。每天，这些备份都被复制到磁带。一些磁带存到远程位置，以防万一。希望我永远不必从真正的灾难中恢复，但我知道 Bacula 多次在我删除/覆盖某些东西时救了我。
 
 希望它对你同样有用。
 
@@ -1205,4 +1205,4 @@ Bacula 为我提供了一个备份系统的出色平台。它每天都被使用�
 
 作为软件工程师出身，Dan 一路掌握了系统管理与数据库技能。这份热情引领他进入 [Cisco Talos 安全情报与研究小组](http://blogs.cisco.com/tag/talos2) 的当前 DevOps 工作，在那里他既做编码也做系统管理，乐在其中。
 
-他是 BSDCan、PGCon、FreshPorts 与 FreshSource 的创始人。他热爱山地自行车，似乎在截止日期前如鱼得水。
+他是 BSDCan、PGCon、FreshPorts 与 FreshSource 的创始人。他热爱山地自行车，似乎在截止日期的压力下如鱼得水。
