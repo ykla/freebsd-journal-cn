@@ -1,4 +1,4 @@
-# 目录
+# Table of contents
 
 * [FreeBSD 期刊](README.md)
 * [编辑日志](CHANGELOG.md)
@@ -680,10 +680,10 @@
 ## 2016-1112 编程语言
 
 * [FreeBSD 新面孔](2016-1112/new-faces-of-freebsd.md)
-* [LLD 链接器](2016-1112/the-lld-linker.md)
+* [LLD 链接器](2016-1112/the-lld-linker-in-freebsd.md)
 * [SVN 动态](2016-1112/svn-update.md)
 * [教 BSD](2016-1112/teach-bsd.md)
-* [Swift 编程语言](2016-1112/swift-programming-language.md)
+* [Swift 语言](2016-1112/swift-language.md)
 * [创办 BSD 用户组](2016-1112/starting-a-bsd-user-group.md)
 * [基金会来信：外联与支持](2016-1112/letter-from-the-foundation.md)
 * [Rust 比磨损更好](2016-1112/its-better-to-rust-than-wear-out.md)
@@ -699,7 +699,7 @@
 * [提升 FreeBSD 内核中的高带宽 TLS](2016-0910/improving-high-bandwidth-tls-in-the-freebsd-kernel.md)
 * [GELI 与 ZFS 改进](2016-0910/geli-and-zfs-improvements.md)
 * [FreeBSD 工具链](2016-0910/freebsd-toolchain.md)
-* [FreeBSD 11 中的 TCP 改进](2016-0910/tcp-improvements-in-freebsd-11.md)
+* [FreeBSD 11 中的 TCP 改进](2016-0910/tcp-improvements-in-freebsd.md)
 * [在 Azure 上运行 FreeBSD](2016-0910/running-freebsd-azure.md)
 * [FreeBSD 的新面孔](2016-0910/new-faces-of-freebsd.md)
 * [基金会来信](2016-0910/letter-from-the-foundation.md)
@@ -712,9 +712,9 @@
 * [ScaleEngine 与 FreeBSD](2016-0708/scaleengine-and-freebsd.md)
 * [FreeBSD 新面孔](2016-0708/new-faces-of-freebsd.md)
 * [基金会致信](2016-0708/letter-from-the-foundation.md)
-* [与 FreeBSD 项目互动](2016-0708/interacting-with-the-freebsd-project.md)
+* [与 FreeBSD 项目互动](2016-0708/foundation-spotlight.md)
 * [把活干完：init 系统辩论再起](2016-0708/getting-the-job-done-the-init-system-debate-relaunched.md)
-* [FreeBSD 与 RTEMS：实时操作系统中的 UNIX](2016-0708/freebsd-and-rtems.md)
+* [FreeBSD 与 RTEMS：实时操作系统中的 UNIX](2016-0708/freebsd-and-rtems-unix-in-a-real-time-operating-system.md)
 * [活动日历](2016-0708/events-calendar.md)
 * [会议报告](2016-0708/conference-report.md)
 * [业余无线电与 FreeBSD](2016-0708/amateur-radio-and-freebsd.md)
@@ -814,13 +814,14 @@
 ## 2015-0304 ZFS 最佳实践
 
 * [ZFS 最佳实践](2015-0304/zfs-best-practices.md)
-* [FreeNAS 9.3 新功能](2015-0304/what.md)
-* [FreeBSD 本月动态](2015-0304/this-month-in-freebsd.md)
-* [FreeBSD 基金会成立 15 周年](2015-0304/the-freebsd-foundation-at-15.md)
+* [叠瓦式磁记录（SMR）：这不是你父辈的硬盘](2015-0304/sgingles-magnetic-recording.md)
+* [FreeNAS 9.3 新功能](2015-0304/whats-new.md)
+* [FreeBSD 本月动态](2015-0304/this-month.md)
+* [FreeBSD 基金会成立 15 周年](2015-0304/at-15.md)
 * [Ports 报告](2015-0304/ports-report.md)
-* [如何构建 Port](2015-0304/how-to-build-a-port.md)
-* [基金会来信](2015-0304/foundation-letter.md)
-* [活动日历](2015-0304/events-calendar.md)
+* [如何构建 Port](2015-0304/build-a-port.md)
+* [基金会来信](2015-0304/letter.md)
+* [活动日历](2015-0304/events.md)
 * [书评：《DNSSEC Mastery》](2015-0304/book-review.md)
 
 ## 2015-0102 MIPS 与 arm64
