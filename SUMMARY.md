@@ -680,10 +680,10 @@
 ## 2016-1112 编程语言
 
 * [FreeBSD 新面孔](2016-1112/new-faces-of-freebsd.md)
-* [LLD 链接器](2016-1112/the-lld-linker.md)
+* [LLD 链接器](2016-1112/the-lld-linker-in-freebsd.md)
 * [SVN 动态](2016-1112/svn-update.md)
 * [教 BSD](2016-1112/teach-bsd.md)
-* [Swift 编程语言](2016-1112/swift-programming-language.md)
+* [Swift 语言](2016-1112/swift-language.md)
 * [创办 BSD 用户组](2016-1112/starting-a-bsd-user-group.md)
 * [基金会来信：外联与支持](2016-1112/letter-from-the-foundation.md)
 * [Rust 比磨损更好](2016-1112/its-better-to-rust-than-wear-out.md)
